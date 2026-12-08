@@ -39,10 +39,16 @@
 					
 					
 					
+					
 					<section class="post" data-se="section blocks" data-se-type="post">
+						<h2>a Wi-Fi on/off BUTTON</h2>
+						<p class="date">December 8, 2026</p>
+						<div class="row gtr-uniform" data-se="cols"><div class="col-3 col-12-small" data-se="col"><span class="image fit"><img src="images/scherm-afbeelding-2026-12-08-om-09-34-16-20261208--20261208-093506.jpg" alt=""></span></div><div data-se="col" class="col-3 col-12-small"><span class="image fit"><img src="images/scherm-afbeelding-2026-12-08-om-09-37-02-20261208--20261208-093729.jpg" alt=""></span></div><div data-se="col" class="col-3 col-12-small"><span class="image fit"><img src="images/img-9543-20261208-101633.jpg" alt=""></span></div><div data-se="col" class="col-3 col-12-small"><span class="image fit"><img src="images/img-9542-20261208-101708.jpg" alt=""></span></div></div><p>Now that I managed to create a webpage to switch the Wi-Fi radio's on and off, we ran into the next problem. Switching the Wi-Fi off is easy ... but none of our computers uses a cable (for now), so I can't switch the radio's back on. I already had thought of that and my solution is an Arduino Ethernet with a button and 3 LEDs (Green, Yellow and Red). Short press = what is the status and long press = toggle Wi-Fi on/off.<br><br>The Arduino Ethernet also has an SD-card slot, so you could serve a whole website from an SD-card, but I wanted the whole webpage in the firmware. So that means the program and the webpage has to fit 32KB. I have don't that before, with some clever coding. The HTML is build on the fly when a client asks for it.<div><br></div><div>I also added some extra features. It saves the button presses to EEPROM and shows them on the webpage, but it also checks if the router is up and running (heartbeat check) and checks if internet is accessible. It even has a small manual explaining the LED colors. As always, you can check the code and make your own. Use the button that links to Github&nbsp;</div></p>
+					<ul class="actions"><li><a href="https://github.com/JO3RI-ARG/Velop-OnOff" class="button primary" target="_blank">Github</a></li></ul></section>
+<section class="post" data-se="section blocks" data-se-type="post">
 						<h2>LESS signal = less POLLUTION</h2>
 						<p class="date">December 1, 2026</p>
-						<p>Some time ago I read somewhere on the internet that Wi-Fi routers probably send signals too often and too powerfully. Could that be true? Well, I asked AI and it is true, kind of, sort of. The Linksys Velops I use have three radios: two 5 GHz radios and one 2.4 GHz. A small test on the access point (<code>iwinfo | grep -E "Channel|Tx-Power"</code>) shows the power of each radio.<div><br></div><div>With some testing we found out we could cut the transmit power a lot, and that one of the two 5 GHz radios could be turned off. That radio is only used for the mesh network (the Velops talking to each other over Wi-Fi). We went from 700 mW to 75 mW, which is about a tenth of the original power. A router also announces itself with beacons, and we lowered those from 10 times a second to 3 times a second. So: lower transmit power, fewer beacons and two radios instead of three. That's a lot less Wi-Fi pollution than we had before!</div><div><br></div><div>I added this to the original settings in the OpenWrt access point and added a button to the webpage for turning Wi-Fi on and off, so that switching Wi-Fi on now uses the "lower power" mode. Whenever we feel the signal isn't good enough, we can just go back to full strength.</div></p>
+						<p>Some time ago I read somewhere on the internet that Wi-Fi routers probably send signals too often and too powerfully. Could that be true? Well, I asked AI and it is true, kind of, sort of. The Linksys Velops I use have three radios: two 5 GHz radios and one 2.4 GHz. A small test on the access point (<code>iwinfo | grep -E "Channel|Tx-Power"</code>) shows the power of each radio.</p><div><br></div><div>With some testing we found out we could cut the transmit power a lot, and that one of the two 5 GHz radios could be turned off. That radio is only used for the mesh network (the Velops talking to each other over Wi-Fi). We went from 700 mW to 75 mW, which is about a tenth of the original power. A router also announces itself with beacons, and we lowered those from 10 times a second to 3 times a second. So: lower transmit power, fewer beacons and two radios instead of three. That's a lot less Wi-Fi pollution than we had before!</div><div><br></div><div>I added this to the original settings in the OpenWrt access point and added a button to the webpage for turning Wi-Fi on and off, so that switching Wi-Fi on now uses the "lower power" mode. Whenever we feel the signal isn't good enough, we can just go back to full strength.</div><p></p>
 					<span class="image fit"><img src="images/velop-onoff-eco-20261201-162337.jpg" alt=""></span></section>
 <section class="post" data-se="section blocks" data-se-type="post">
 						<h2>Wi-Fi be gone</h2>
@@ -100,6 +106,7 @@
 		<script src="assets/js/main.js"></script>
 
 	
+
 
 
 
